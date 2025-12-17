@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMirror | AI Wellbeing Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Load face-api.js -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <script defer src="script.js"></script>
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="glass-header">
+            <h1>MoodMirror</h1>
+            <p>Reflect. Recognize. Rebalance.</p>
+        </header>
+
+        <main class="main-content">
+            <div class="video-container glass-panel">
+                <div class="video-wrapper">
+                    <video id="webcam" autoplay muted playsinline></video>
+                    <canvas id="overlay"></canvas>
+                </div>
+                <div class="controls">
+                    <button id="startBtn" class="premium-btn">
+                        <span class="icon">▶</span> Start Camera
+                    </button>
+                    <button id="pauseBtn" class="premium-btn secondary-btn" disabled>
+                        <span class="icon">⏸</span> Pause Detection
+                    </button>
+                    <!-- Loading State -->
+                    <div id="loadingState" class="hidden">
+                        <div class="spinner"></div>
+                        <p>Loading AI Models...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard glasseffect">
+                <div class="emotion-card">
+                    <h2>Current Vibe</h2>
+                    <div class="emotion-display">
+                        <span id="emotionIcon" class="emoji">😐</span>
+                        <h3 id="currentEmotion">Neutral</h3>
+                    </div>
+                </div>
+
+                <div class="task-card">
+                    <h2>Recommended Activity</h2>
+                    <!-- Task List Container -->
+                    <ul id="taskList" class="task-list">
+                        <li class="placeholder-text">Waiting for your beautiful face...</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+
+        <footer class="glass-footer">
+            <p>Powered by AI & You. All processing is done locally.</p>
+        </footer>
+    </div>
+</body>
+
+</html>
